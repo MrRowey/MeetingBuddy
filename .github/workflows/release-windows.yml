@@ -34,12 +34,12 @@ jobs:
         shell: pwsh
         run: |
           git fetch --tags --force
-          $prefix = 'app-v' + (Get-Date -Format 'yy.MM') + '.'
+          $prefix = 'app-v' + (Get-Date -Format 'yyyy.MM') + '.'
           $numbers = @(git tag -l "$prefix*" | ForEach-Object {
             if ($_ -match ('^' + [regex]::Escape($prefix) + '(\d+)$')) { [int]$Matches[1] }
           })
           $patch = if ($numbers.Count) { ($numbers | Measure-Object -Maximum).Maximum + 1 } else { 0 }
-          $version = (Get-Date -Format 'yy.MM') + ".$patch"
+          $version = (Get-Date -Format 'yyyy.MM') + ".$patch"
           "version=$version" >> $env:GITHUB_OUTPUT
           "tag=app-v$version" >> $env:GITHUB_OUTPUT
       - name: Publish Windows application
