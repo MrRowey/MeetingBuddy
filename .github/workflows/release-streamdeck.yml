@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           git fetch --tags --force
-          month=$(date -u +%y.%m)
+          month=$(date -u +%Y.%m)
           prefix="streamdeck-v${month}."
           patch=$(git tag -l "${prefix}*" | sed -n "s/^streamdeck-v${month//./\.}\.\([0-9][0-9]*\)$/\1/p" | sort -n | tail -1)
           if [ -z "$patch" ]; then patch=0; else patch=$((patch+1)); fi
@@ -55,4 +55,4 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         shell: bash
         run: |
-          gh release create "$TAG" "MeetingBuddy-StreamDeck-${VERSION}.zip" --target "$GITHUB_SHA" --title "Meeting Buddy Stream Deck $VERSION" --notes "Stream Deck plugin ZIP. Extract the .sdPlugin folder into the Stream Deck plugins directory. Independently versioned from the Windows application."
+          gh release create "$TAG" "MeetingBuddy-StreamDeck-${VERSION}.zip" --target "$GITHUB_SHA" --title "Meeting Buddy Stream Deck ${VERSION}" --notes "Stream Deck plugin ZIP. Extract the .sdPlugin folder into the Stream Deck plugins directory. Independently versioned from the Windows application."
